@@ -1,3 +1,9 @@
 [build]
   command = "python3 build.py"
   publish = "public"
+
+[[redirects]]
+  from = "/actualites/lengo-30000/*"
+  to = "/actualites/"
+  status = 301
+  force = true
