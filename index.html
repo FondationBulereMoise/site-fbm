@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fondation Bulere Moïse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Fondation Bulere Moïse ASBL (FBM) — Bâtir la paix, construire l'avenir. Association apolitique et non confessionnelle au service de Beni ville et territoire, Nord-Kivu, RDC.">
+<link rel="icon" href="img/mark.png">
+<link rel="canonical" href="https://fondationbuleremoise.org/">
+<meta property="og:title" content="Fondation Bulere Moïse ASBL">
+<meta property="og:description" content="Bâtir la paix, construire l'avenir. Association au service de Beni, Nord-Kivu.">
+<meta property="og:image" content="https://fondationbuleremoise.org/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one green identity band (header + hero), then alternating paper / tinted sections, single column with 2-col splits that stack on phones */
+:root{
+  --paper:#F5F8F2; --tint:#E7EFE3; --card:#FFFFFF;
+  --ink:#16241A; --muted:#4B5E50; --line:#CBD8C7;
+  --green:#077A0C; --forest:#0D3A17; --on-forest:#EAF5E6;
+  --soil:#A94A23; --soil-soft:#F3E0D6;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --max:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1712; --tint:#15211A; --card:#1A2820;
+  --ink:#E6EEE5; --muted:#A5B8A8; --line:#2C3E32;
+  --green:#4CC155; --forest:#0A2410; --on-forest:#E3F2DF;
+  --soil:#E08A62; --soil-soft:#3A2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1712; --tint:#15211A; --card:#1A2820;
+  --ink:#E6EEE5; --muted:#A5B8A8; --line:#2C3E32;
+  --green:#4CC155; --forest:#0A2410; --on-forest:#E3F2DF;
+  --soil:#E08A62; --soil-soft:#3A2219; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{max-width:100%}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;text-wrap:balance;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(2rem,4.2vw,3rem);text-transform:uppercase}
+h3{font-size:1.5rem}
+p{margin:0}
+a{color:var(--green)}
+.eyebrow{font:700 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soil)}
+section{padding-block:clamp(3.5rem,7vw,5.5rem)}
+.tint{background:var(--tint)}
+.stack{display:grid;gap:1rem}
+.lede{font-size:1.2rem;color:var(--muted);max-width:62ch}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--forest)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--forest);color:var(--on-forest)}
+.top .wrap{display:flex;align-items:center;gap:1rem;padding-block:.6rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:inherit;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:auto;background:#fff;border-radius:50%;padding:5px}
+.brand b{font:800 1.25rem/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.brand small{display:block;font:600 .72rem/1.2 var(--body);opacity:.8;letter-spacing:.06em}
+nav.main{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav.main a{color:var(--on-forest);text-decoration:none;font-weight:600;font-size:.95rem;opacity:.88}
+nav.main a:hover,nav.main a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem/1 var(--body);padding:.85rem 1.25rem;border-radius:6px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--soil);outline-offset:2px}
+.top .btn{padding:.6rem 1rem;font-size:.9rem}
+@media (max-width:860px){nav.main{display:none}}
+
+/* hero */
+.hero{background:var(--forest);color:var(--on-forest);padding-block:0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding-block:clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:800;text-transform:uppercase;line-height:.92}
+.hero h1 em{font-style:normal;color:#8FE08F}
+.hero .lede{color:var(--on-forest);opacity:.88;margin-top:1.25rem}
+.hero .cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem}
+.hero figure{margin:0;position:relative}
+.hero figure img{display:block;width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px}
+.hero figcaption{font-size:.85rem;opacity:.75;margin-top:.5rem}
+.motto{font:700 1rem/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8FE08F;margin-bottom:1rem}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* facts band */
+.facts{border-bottom:1px solid var(--line);background:var(--card)}.facts .grid{border-inline:1px solid var(--line)}
+.facts .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.fact{background:var(--card);padding:1.1rem 1rem}
+.fact b{display:block;font:700 1.35rem/1.1 var(--display);text-transform:uppercase}
+.fact span{font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.facts .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.split > *{min-width:0}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+blockquote.vision{margin:0;padding:1.5rem 1.5rem 1.5rem 1.4rem;border-left:6px solid var(--green);background:var(--card)}
+blockquote.vision p{font:700 clamp(1.5rem,2.8vw,2.1rem)/1.15 var(--display)}
+blockquote.vision cite{display:block;margin-top:.75rem;font-style:normal;color:var(--muted);font-size:.95rem}
+.values{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.values span{font:700 .85rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.5rem .75rem;border:1.5px solid var(--green);color:var(--green);border-radius:999px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.pillar{background:var(--card);border-top:5px solid var(--green);padding:1.5rem;display:grid;gap:.75rem;align-content:start}
+.pillar .roman{font:800 2.6rem/1 var(--display);color:var(--soil)}
+.pillar ul{margin:0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.35rem}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* activities */
+.acts{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
+.acts li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line)}
+.acts li::before{content:"";width:12px;height:12px;margin-top:.45rem;background:var(--green);transform:rotate(45deg)}
+@media (max-width:760px){.acts{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;margin-top:2.5rem}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;aspect-ratio:4/3}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+@media (max-width:700px){.gallery{grid-template-columns:1fr}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.founder img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
+.founder dl{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.2rem;margin:1.25rem 0 0}
+.founder dt{font-weight:700;color:var(--soil);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding-top:.15rem}
+.founder dd{margin:0}
+@media (max-width:760px){.founder{grid-template-columns:1fr}.founder img{max-width:320px}.founder dl{grid-template-columns:1fr;gap:.2rem}.founder dd{margin-bottom:.6rem}}
+
+/* governance */
+.organs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.organ{padding:1.25rem;border:1px solid var(--line);background:var(--card);display:grid;gap:.5rem;align-content:start}
+.organ .abbr{font:800 1rem/1 var(--display);letter-spacing:.1em;color:var(--green)}
+.organ p{color:var(--muted);font-size:.98rem}
+@media (max-width:820px){.organs{grid-template-columns:1fr}}
+.people{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 2rem;color:var(--muted)}
+.people b{color:var(--ink)}
+
+/* join form */
+.join{background:var(--forest);color:var(--on-forest)}
+.join .lede{color:var(--on-forest);opacity:.85}
+form.adh{background:var(--card);color:var(--ink);padding:clamp(1.25rem,3vw,2rem);border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.field{display:grid;gap:.35rem;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.92rem}
+label .req{color:var(--soil)}
+input,select{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);width:100%}
+.check{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:start;font-weight:400}
+.check input{width:1.15rem;height:1.15rem;margin-top:.2rem}
+.formnote{font-size:.88rem;color:var(--muted)}
+.err{color:var(--soil);font-weight:600;font-size:.92rem}
+@media (max-width:600px){form.adh{grid-template-columns:1fr}}
+
+/* donate */
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.payc{background:var(--card);border:1px solid var(--line);padding:1.25rem 1.4rem;display:grid;gap:.85rem;align-content:start}
+.payc h3{display:flex;align-items:center;gap:.6rem}
+.payc h3 .dot{width:12px;height:12px;border-radius:50%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:.75rem}
+.row .lab{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.num{font:700 1.35rem/1.1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums;user-select:all}
+.copy{font:600 .85rem/1 var(--body);padding:.5rem .7rem;border:1.5px solid var(--green);color:var(--green);background:transparent;border-radius:5px;cursor:pointer}
+@media (max-width:760px){.pay{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem}
+.contact > *{min-width:0}
+.cl{display:grid;gap:1.1rem}
+.cl div b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--soil)}
+.socials{display:flex;flex-wrap:wrap;gap:.6rem}
+.socials a,.socials span{padding:.55rem .85rem;border:1.5px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;background:var(--card)}
+.socials span{color:var(--muted);border-style:dashed}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{background:var(--forest);color:var(--on-forest);font-size:.9rem}
+footer .wrap{padding-block:2rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-align:middle;margin-right:.5rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil"><img src="img/mark.png" alt=""><span><b>Fondation Bulere Moïse</b><small>FBM ASBL · Beni, Nord-Kivu</small></span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="/actualites/">Actualités</a>
+      <a href="#apropos">Qui sommes-nous</a>
+      <a href="#axes">Nos axes</a>
+      <a href="#activites">Activités</a>
+      <a href="#fondateur">Fondateur</a>
+      <a href="#carte">Carte de membre</a>
+      <a href="#dons">Faire un don</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#adherer">Adhérer</a>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="motto">Résilience · Développement · Intégrité</p>
+      <h1>Bâtir la paix,<br><em>construire</em> l'avenir.</h1>
+      <p class="lede">La Fondation Bulere Moïse (FBM ASBL) mobilise la jeunesse et la société civile de Beni pour une citoyenneté responsable, la paix durable et l'amélioration des conditions de vie, en ville comme en territoire.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#adherer">Devenir membre</a>
+        <a class="btn btn-ghost" href="#dons">Soutenir la fondation</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/hero.jpg" alt="Membres de la Ligue des femmes de la Fondation Bulere Moïse réunies lors d'une activité à Beni">
+      <figcaption>Ligue des femmes de la FBM — « Femme forte, nation forte ».</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="facts"><div class="wrap"><div class="grid">
+  <div class="fact"><b>ASBL</b><span>Loi n° 004/2001 du 20 juillet 2001</span></div>
+  <div class="fact"><b>20 janvier 2026</b><span>Assemblée générale constituante</span></div>
+  <div class="fact"><b>Beni</b><span>Siège opérationnel, ville et territoire</span></div>
+  <div class="fact"><b>Un pour tous</b><span>Tous pour un</span></div>
+</div></div></div>
+
+<section id="apropos">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Qui sommes-nous</p>
+      <h2>Une fondation au service de Beni</h2>
+      <p class="lede">La FBM ASBL est une association apolitique, non confessionnelle et à but non lucratif.</p>
+      <p>Elle a pour mission de contribuer au développement socio-économique, à la promotion de la paix et de la souveraineté nationale, ainsi qu'à l'amélioration des conditions de vie des populations de son rayon d'action, en particulier dans la région de Beni ville et territoire.</p>
+      <p>Son siège social est établi à Kinshasa et son siège administratif opérationnel à Beni, Nord-Kivu.</p>
+    </div>
+    <div class="stack">
+      <blockquote class="vision">
+        <p>« Beni, un pôle de résilience et de développement au cœur d'une RDC souveraine et intègre. »</p>
+        <cite>Vision de la Fondation Bulere Moïse</cite>
+      </blockquote>
+      <div class="values" aria-label="Devise"><span>Résilience</span><span>Développement</span><span>Intégrité</span></div>
+      <p class="formnote">Le logo présente deux mains ouvertes vertes : les mains pour l'inclusion, le vert pour les ressources naturelles, base du développement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="axes" class="tint">
+  <div class="wrap">
+    <p class="eyebrow">Nos axes d'action</p>
+    <h2>Trois piliers stratégiques</h2>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="roman">I</span>
+        <h3>Paix et souveraineté</h3>
+        <p>Soutenir l'intégrité territoriale et la paix durable en mobilisant la jeunesse et la société civile.</p>
+        <ul>
+          <li>Campagnes de sensibilisation pour la paix</li>
+          <li>Dialogue entre la base et les institutions</li>
+          <li>Unité nationale et bonne gouvernance</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <span class="roman">II</span>
+        <h3>Résilience et inclusion sociale</h3>
+        <p>Améliorer les conditions de vie des personnes vulnérables : déplacés, victimes de VSBG et jeunes.</p>
+        <ul>
+          <li>Centres d'écoute et prise en charge psychosociale</li>
+          <li>Assistance d'urgence aux familles déplacées</li>
+          <li>Santé sexuelle et reproductive des jeunes</li>
+        </ul>
+      </article>
+      <article class="pillar">
+        <span class="roman">III</span>
+        <h3>Développement local et emploi</h3>
+        <p>Contribuer à la reconstruction de Beni par la formation et les infrastructures communautaires.</p>
+        <ul>
+          <li>Formation professionnelle : construction, topographie, informatique</li>
+          <li>Micro-projets : écoles, centres de santé, routes locales</li>
+          <li>Entrepreneuriat et auto-emploi des jeunes</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="activites">
+  <div class="wrap">
+    <p class="eyebrow">Sur le terrain</p>
+    <h2>Nos activités</h2>
+    <ul class="acts">
+      <li><span>Campagnes de sensibilisation et de plaidoyer pour la paix et l'unité nationale.</span></li>
+      <li><span>Centres d'écoute et de prise en charge psychosociale pour les victimes de VSBG.</span></li>
+      <li><span>Assistance d'urgence aux personnes déplacées internes.</span></li>
+      <li><span>Formation professionnelle pour l'insertion des jeunes.</span></li>
+      <li><span>Micro-projets d'infrastructures communautaires : écoles, centres de santé, routes locales.</span></li>
+      <li><span>Accompagnement des jeunes vers l'entrepreneuriat et l'auto-emploi.</span></li>
+    </ul>
+    <div class="gallery">
+      <figure><img src="img/ligue.jpg" alt="Femmes en pagne vert de la Ligue des femmes de la FBM lors d'une rencontre" loading="lazy"><figcaption>Rencontre de la Ligue des femmes.</figcaption></figure>
+      <figure><img src="img/duo.jpg" alt="Une membre de la Ligue des femmes portant l'écharpe de la fondation, aux côtés d'un responsable" loading="lazy"><figcaption>Remise d'écharpe à une membre de la Ligue.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="fondateur" class="tint">
+  <div class="wrap founder">
+    <img src="img/fondateur.jpg" alt="Portrait de Bulere Subiri Moïse, fondateur de la FBM" loading="lazy">
+    <div class="stack">
+      <p class="eyebrow">Le fondateur</p>
+      <h2>Bulere Subiri Moïse</h2>
+      <p class="lede">Président du Conseil d'administration et représentant légal de la FBM ASBL.</p>
+      <dl>
+        <dt>Engagement social</dt><dd>Expérience avec World Vision, chargé de programme en ONG, ambassadeur DSSR.</dd>
+        <dt>Expertise technique</dt><dd>Géomètre-topographe, ingénieur entrepreneur, enseignant constructeur.</dd>
+        <dt>Parcours</dt><dd>Expert conseiller au sein d'un cabinet ministériel à Kinshasa.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="gouvernance">
+  <div class="wrap">
+    <p class="eyebrow">Gouvernance</p>
+    <h2>Une organisation transparente</h2>
+    <div class="organs">
+      <div class="organ"><span class="abbr">AG</span><h3>Assemblée générale</h3><p>Organe suprême. Adopte les statuts, élit le Conseil d'administration et approuve les rapports d'activités et financiers.</p></div>
+      <div class="organ"><span class="abbr">CA</span><h3>Conseil d'administration</h3><p>Trois à sept membres élus pour trois ans. Oriente, contrôle et élabore le plan d'action et le budget.</p></div>
+      <div class="organ"><span class="abbr">CE</span><h3>Coordination exécutive</h3><p>Gestion quotidienne, exécution du budget et du plan d'action, compte rendu au Conseil d'administration.</p></div>
+    </div>
+    <div class="people">
+      <span><b>Bulere Subiri Moïse</b> — Président du CA</span>
+      <span><b>Samweli Mukobelwa Niclash</b> — Coordonnateur à Beni</span>
+    </div>
+  </div>
+</section>
+
+<section id="adherer" class="join">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow" style="color:#8FE08F">Adhésion</p>
+      <h2>Devenez membre de la FBM</h2>
+      <p class="lede">Remplissez ce formulaire. Votre numéro WhatsApp est obligatoire : c'est par WhatsApp que la fondation contacte ses membres. Vous pouvez envoyer la demande depuis votre téléphone ou depuis un ordinateur.</p>
+      <p class="lede">L'adhésion implique l'acceptation des statuts et du règlement intérieur de la FBM ASBL. La coordination vous recontacte pour valider votre inscription.</p>
+      <p class="lede"><b>Cotisation : 1 $ par mois</b>, payable par tranches. <b>Carte de membre : 5 $.</b></p>
+    </div>
+    <form class="adh" id="adh" name="adhesion" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="adhesion"><input type="hidden" name="commune" id="f-commune"><input type="hidden" name="canal" id="f-canal">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <div class="field"><label for="f-prenom">Prénom <span class="req">*</span></label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
+      <div class="field"><label for="f-nom">Nom et post-nom <span class="req">*</span></label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
+      <div class="field"><label for="f-sexe">Sexe</label><select id="f-sexe" name="sexe"><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
+      <div class="field"><label for="f-tel">Numéro WhatsApp <span class="req">*</span></label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxx xxx" required></div>
+      <div class="field"><label for="f-quartier">Quartier <span class="req">*</span></label><select id="f-quartier" name="quartier" required><option value="">— Choisir —</option><optgroup label="Commune de Beu"><option data-c="Beu">Benengule</option><option data-c="Beu">Biautu</option><option data-c="Beu">Butanuka</option><option data-c="Beu">Lubahemba</option><option data-c="Beu">Lyakobo</option><option data-c="Beu">Malepe</option><option data-c="Beu">Rwangoma</option></optgroup><optgroup label="Commune de Bungulu"><option data-c="Bungulu">Cité Belge</option><option data-c="Bungulu">Kanzulinzuli</option><option data-c="Bungulu">Mabolio</option><option data-c="Bungulu">Mambango</option><option data-c="Bungulu">Mukulya</option><option data-c="Bungulu">Pasisi</option><option data-c="Bungulu">Résidentiel</option></optgroup><optgroup label="Commune de Mulekera"><option data-c="Mulekera">Masiani</option><option data-c="Mulekera">Matembo</option><option data-c="Mulekera">Bundji (Bunzi)</option><option data-c="Mulekera">Butsili</option><option data-c="Mulekera">Kasanga-Tuha</option><option data-c="Mulekera">Kalinda</option><option data-c="Mulekera">Matonge</option><option data-c="Mulekera">Ngongolio</option><option data-c="Mulekera">Tamende</option><option data-c="Mulekera">Sayo</option><option data-c="Mulekera">Mavivi</option></optgroup><optgroup label="Commune de Rwenzori"><option data-c="Rwenzori">Boikene</option><option data-c="Rwenzori">Kasabinyole</option><option data-c="Rwenzori">Mabakanga</option><option data-c="Rwenzori">Ngadi</option><option data-c="Rwenzori">Paida</option><option data-c="Rwenzori">Nzuma (Djuma)</option></optgroup><optgroup label="Hors de Beni"><option data-c="Hors Beni">Hors Beni</option></optgroup></select></div>
+      <div class="field" id="f-ville-box" hidden><label for="f-ville">Ville / territoire <span class="req">*</span></label><input id="f-ville" name="ville" placeholder="Ex. Butembo, Oicha, Kinshasa"></div>
+      <div class="field"><label for="f-avenue">Avenue et numéro</label><input id="f-avenue" name="avenue"></div>
+      <div class="field"><label for="f-prof">Profession / formation</label><input id="f-prof" name="prof"></div>
+      <label class="check field full" for="f-ok"><input type="checkbox" id="f-ok" name="accord_whatsapp" value="oui" required><span><b>J'accepte de recevoir les messages de la Fondation Bulere Moïse sur WhatsApp</b> <span class="req">*</span>. Je peux me désinscrire à tout moment en répondant « STOP ».</span></label>
+      <p class="err field full" id="f-err" hidden></p>
+      <div class="field full"><a class="btn btn-primary" id="f-send" href="https://wa.me/243829962564" target="_blank" rel="noopener">Envoyer ma demande sur WhatsApp</a></div>
+      <div class="field full"><button class="btn btn-ghost" type="button" id="f-direct">Envoyer directement (depuis un ordinateur)</button></div>
+      <p class="field full" id="f-done" hidden style="font-weight:700;color:#8FE08F">Merci ! Votre demande est bien enregistrée. La coordination de la FBM vous contactera au numéro indiqué.</p>
+      <p class="formnote field full">Le premier bouton ouvre WhatsApp avec votre demande déjà écrite, vers le numéro officiel de la fondation : +243 829 962 564. Il vous reste à appuyer sur « Envoyer ». Le second bouton envoie votre demande directement depuis cette page, sans ouvrir WhatsApp ; votre numéro WhatsApp reste obligatoire.</p>
+    </form>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Carte de membre</p>
+      <h2>Commandez votre carte de membre</h2>
+      <p class="lede">Vous êtes déjà inscrit à la FBM ? Commandez ici votre carte de membre officielle, avec votre photo et votre numéro FBM. <b>Prix : 5 $.</b></p>
+      <p class="lede"><b>1.</b> Payez les 5 $ par M-Pesa (0829 962 564), Airtel Money (0978 498 995) ou à la banque (voir « Faire un don » pour les comptes FirstBank), avec la référence « Carte FBM » et votre nom.<br><b>2.</b> Remplissez ce formulaire avec votre numéro de membre FBM (reçu à votre inscription) et ajoutez une photo de votre visage, de face, sur fond clair.<br><b>3.</b> La FBM vérifie que le numéro correspond bien à votre téléphone et que le paiement est reçu. Votre carte est alors produite et vous est remise à Beni.</p>
+    </div>
+    <form class="adh" id="crt" name="carte" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form-name" value="carte">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <div class="field"><label for="k-tel">Numéro WhatsApp utilisé à l'inscription <span class="req">*</span></label><input id="k-tel" name="tel" inputmode="tel" placeholder="08xx xxx xxx" required></div>
+      <div class="field"><label for="k-num">N° de membre FBM <span class="req">*</span></label><input id="k-num" name="num" placeholder="FBM-2026-00001" required></div>
+      <div class="field"><label for="k-prenom">Prénom <span class="req">*</span></label><input id="k-prenom" name="prenom" required></div>
+      <div class="field"><label for="k-nom">Nom et post-nom <span class="req">*</span></label><input id="k-nom" name="nom" required></div>
+      <div class="field"><label for="k-nai">Lieu et date de naissance <span class="req">*</span></label><input id="k-nai" name="naissance" placeholder="Ex. Beni, le 14/09/1997" required></div>
+      <div class="field"><label for="k-sexe">Sexe <span class="req">*</span></label><select id="k-sexe" name="sexe" required><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
+      <div class="field"><label for="k-via">Paiement des 5 $ par <span class="req">*</span></label><select id="k-via" name="paiement" required><option value="">—</option><option>M-Pesa</option><option>Airtel Money</option><option>Banque (FirstBank)</option><option>Espèces au bureau</option></select></div>
+      <div class="field"><label for="k-ref">Référence ou numéro de la transaction</label><input id="k-ref" name="reference" placeholder="Ex. code reçu par SMS"></div>
+      <div class="field full"><label for="k-photo">Photo d'identité <span class="req">*</span></label><input type="file" id="k-photo" name="photo" accept="image/*" required><img id="k-pv" alt="" hidden style="width:120px;height:150px;object-fit:cover;border-radius:6px;border:2px solid var(--line)"></div>
+      <p class="err field full" id="k-err" hidden></p>
+      <div class="field full"><button class="btn btn-primary" type="button" id="k-send">Envoyer ma commande de carte</button></div>
+      <p class="field full" id="k-done" hidden style="font-weight:700;color:var(--green)">Merci ! Votre commande est enregistrée. La FBM vérifie votre paiement, puis produit votre carte.</p>
+      <p class="formnote field full">Pas encore membre ? <a href="#adherer">Adhérez d'abord ici</a>. La carte n'est produite qu'après vérification du paiement de 5 $.</p>
+    </form>
+  </div>
+</section>
+
+<section id="dons">
+  <div class="wrap">
+    <p class="eyebrow">Faire un don</p>
+    <h2>Soutenez nos actions à Beni</h2>
+    <p class="lede" style="margin-top:1rem">Chaque contribution finance l'écoute des victimes, l'assistance aux déplacés et la formation des jeunes. Indiquez « Don FBM » et votre nom en référence.</p>
+    <div class="pay">
+      <div class="payc">
+        <h3><span class="dot" style="background:#E60000"></span>Mobile Money</h3>
+        <div class="row"><div><div class="lab">M-Pesa</div><div class="num">0829 962 564</div></div><button class="copy" type="button" data-copy="0829962564">Copier</button></div>
+        <div class="row"><div><div class="lab">Airtel Money</div><div class="num">0978 498 995</div></div><button class="copy" type="button" data-copy="0978498995">Copier</button></div>
+      </div>
+      <div class="payc">
+        <h3><span class="dot" style="background:var(--green)"></span>Virement — FirstBank</h3>
+        <div class="row"><div><div class="lab">Compte en dollars (USD)</div><div class="num">3373371741552</div></div><button class="copy" type="button" data-copy="3373371741552">Copier</button></div>
+        <div class="row"><div><div class="lab">Compte en francs congolais (CDF)</div><div class="num">3013031495349</div></div><button class="copy" type="button" data-copy="3013031495349">Copier</button></div>
+        <p class="formnote">Titulaire : Fondation Bulere Moïse ASBL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="tint">
+  <div class="wrap contact">
+    <div class="stack">
+      <p class="eyebrow">Contact</p>
+      <h2>Venez nous rencontrer</h2>
+      <div class="cl">
+        <div><b>Adresse</b>Ville de Beni, quartier Kasabinyole, cellule Camping, avenue Kindu n° 38, Nord-Kivu, RDC</div>
+        <div><b>Téléphone et WhatsApp de la fondation</b><span class="num" style="font-size:1.15rem">+243 829 962 564</span></div>
+        <div><b>E-mail</b><span style="user-select:all">bulereswabrymoisebsm@gmail.com</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>Suivez-nous</h3>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61587291181018" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/fondationbuleremoise.asbl/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@fondationbuleremoise" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@FondationBulereMoiseASBL" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/company/fondationbuleremoise/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/FondBulereMoise" target="_blank" rel="noopener">X</a>
+        <a href="https://whatsapp.com/channel/0029VbEmaPaDzgTBoGFAvE1t" target="_blank" rel="noopener">Chaîne WhatsApp</a>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/243829962564" target="_blank" rel="noopener" style="justify-self:start">Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><img src="img/mark.png" alt="">© 2026 Fondation Bulere Moïse ASBL — Bâtir la paix, construire l'avenir.</span>
+  <span>Association apolitique, non confessionnelle et à but non lucratif. <a href="/actualites/" style="color:inherit">Actualités</a> · <a href="/confidentialite/" style="color:inherit">Confidentialité</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var ids=["prenom","nom","sexe","tel","quartier","ville","avenue","prof"];
+  var $=function(i){return document.getElementById("f-"+i)};
+  var send=$("send"), err=$("err"), ok=$("ok");
+  function norm(t){t=(t||"").replace(/[^\d+]/g,"");if(t.startsWith("+"))t=t.slice(1);if(t.startsWith("00"))t=t.slice(2);if(t.startsWith("0"))t="243"+t.slice(1);return t}
+  function build(){
+    var v={};ids.forEach(function(i){v[i]=($(i).value||"").trim()});
+    var o=$("quartier").selectedOptions[0];v.commune=o&&o.getAttribute("data-c")||"";$("ville-box").hidden=v.quartier!=="Hors Beni";
+    var lines=["Bonjour Fondation Bulere Moïse,","Je souhaite adhérer à la FBM ASBL.","",
+      "Prénom : "+v.prenom,"Nom et post-nom : "+v.nom,
+      v.sexe?"Sexe : "+v.sexe:"","Téléphone : "+v.tel,
+      "Quartier : "+v.quartier,"Commune : "+(v.commune||""),v.quartier==="Hors Beni"?"Ville : "+v.ville:"",
+      v.avenue?"Avenue : "+v.avenue:"",v.prof?"Profession : "+v.prof:"","",
+      ok.checked?"J'accepte de recevoir les messages de la fondation sur WhatsApp.":"","Source : site web FBM"];
+    send.href="https://wa.me/243829962564?text="+encodeURIComponent(lines.filter(function(l,i){return l!==""||i===2||i===12}).join("\n"));
+    return v;
+  }
+  document.getElementById("adh").addEventListener("input",build);
+  document.getElementById("adh").addEventListener("submit",function(e){e.preventDefault()});
+  function check(){
+    var v=build(),miss=[];
+    if(!v.prenom)miss.push("prénom");if(!v.nom)miss.push("nom");
+    if(norm(v.tel).length<12)miss.push("numéro WhatsApp valide (ex. 0829 962 564)");if(!v.quartier)miss.push("quartier");if(v.quartier==="Hors Beni"&&!v.ville)miss.push("ville");
+    if(!ok.checked)miss.push("accord pour recevoir les messages de la fondation sur WhatsApp (case à cocher)");
+    if(miss.length){err.textContent="Merci de compléter : "+miss.join(", ")+".";err.hidden=false;return null}
+    err.hidden=true;return v;
+  }
+  function save(v,canal){
+    $("commune").value=v.commune||"";$("canal").value=canal;
+    var body=new URLSearchParams(new FormData(document.getElementById("adh"))).toString();
+    try{return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body,keepalive:true})}catch(x){return Promise.reject(x)}
+  }
+  send.addEventListener("click",function(e){
+    var v=check();if(!v){e.preventDefault();return}
+    save(v,"WhatsApp").catch(function(){});
+  });
+  var direct=$("direct"),done=$("done");
+  direct.addEventListener("click",function(){
+    var v=check();if(!v)return;
+    direct.disabled=true;direct.textContent="Envoi…";
+    save(v,"Site (ordinateur)").then(function(r){
+      if(r&&r.ok){done.hidden=false;direct.textContent="Demande envoyée"}
+      else throw 0;
+    }).catch(function(){direct.disabled=false;direct.textContent="Envoyer directement (depuis un ordinateur)";err.textContent="L'envoi n'a pas abouti. Vérifiez la connexion Internet et réessayez, ou appelez le +243 829 962 564.";err.hidden=false});
+  });
+  build();
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.getAttribute("data-copy"),done=function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier"},1600)};
+      try{navigator.clipboard.writeText(t).then(done,function(){sel(b)})}catch(x){sel(b)}
+    });
+  });
+  function sel(b){var n=b.parentNode.querySelector(".num");var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Sélectionné"}
+})();
+
+(function(){
+  var f=document.getElementById("crt");if(!f)return;var g=function(i){return document.getElementById("k-"+i)};var photo=null;
+  function norm(t){t=(t||"").replace(/[^\d+]/g,"");if(t.startsWith("+"))t=t.slice(1);if(t.startsWith("00"))t=t.slice(2);if(t.startsWith("0"))t="243"+t.slice(1);return t}
+  g("photo").addEventListener("change",function(){var file=this.files[0];photo=null;g("pv").hidden=true;if(!file)return;
+    var img=new Image();img.onload=function(){var tw=600,th=750,ar=tw/th,sw=img.width,sh=img.height,sx=0,sy=0;
+      if(sw/sh>ar){sw=sh*ar;sx=(img.width-sw)/2}else{sh=sw/ar;sy=Math.max(0,(img.height-sh)*0.3)}
+      var c=document.createElement("canvas");c.width=tw;c.height=th;c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,tw,th);
+      c.toBlob(function(b){photo=b;g("pv").src=URL.createObjectURL(b);g("pv").hidden=false},"image/jpeg",0.88)};
+    img.onerror=function(){g("err").textContent="Cette image ne peut pas être lue. Choisissez une photo JPG ou PNG.";g("err").hidden=false};
+    img.src=URL.createObjectURL(file)});
+  g("send").addEventListener("click",function(){
+    var nv=g("num").value.trim().toUpperCase().replace(/\s+/g,"");g("num").value=nv;var miss=[];if(norm(g("tel").value).length<12)miss.push("numéro WhatsApp valide");if(!/^FBM-\d{4}-\d{5}$/.test(nv))miss.push("numéro de membre FBM au format FBM-2026-00001");if(!g("prenom").value.trim())miss.push("prénom");if(!g("nom").value.trim())miss.push("nom");
+    if(!g("nai").value.trim())miss.push("lieu et date de naissance");if(!g("sexe").value)miss.push("sexe");if(!g("via").value)miss.push("moyen de paiement");if(!photo)miss.push("photo");
+    if(miss.length){g("err").textContent="Merci de compléter : "+miss.join(", ")+".";g("err").hidden=false;return}
+    g("err").hidden=true;var b=g("send");b.disabled=true;b.textContent="Envoi…";
+    var fd=new FormData(f);fd.set("photo",photo,"photo-"+norm(g("tel").value)+".jpg");
+    fetch("/",{method:"POST",body:fd}).then(function(r){if(!r.ok)throw 0;g("done").hidden=false;b.textContent="Commande envoyée"})
+    .catch(function(){b.disabled=false;b.textContent="Envoyer ma commande de carte";g("err").textContent="L'envoi n'a pas abouti. Vérifiez la connexion Internet et réessayez, ou écrivez au +243 829 962 564.";g("err").hidden=false});
+  });
+})();
+</script>
+</body>
+</html>
