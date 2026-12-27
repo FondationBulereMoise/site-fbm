@@ -354,7 +354,7 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
       <p class="err field full" id="f-err" hidden></p>
       <div class="field full"><a class="btn btn-primary" id="f-send" href="https://wa.me/243829962564" target="_blank" rel="noopener">Envoyer ma demande sur WhatsApp</a></div>
       <div class="field full"><button class="btn btn-ghost" type="button" id="f-direct">Envoyer directement (depuis un ordinateur)</button></div>
-      <p class="field full" id="f-done" hidden style="font-weight:700;color:#8FE08F">Merci ! Votre demande est bien enregistrée. La coordination de la FBM vous contactera au numéro indiqué.</p>
+      <p class="field full" id="f-etat" role="status" hidden style="font-weight:700;margin:0"></p>
       <p class="formnote field full">Le premier bouton ouvre WhatsApp avec votre demande déjà écrite, vers le numéro officiel de la fondation : +243 829 962 564. Il vous reste à appuyer sur « Envoyer ». Le second bouton envoie votre demande directement depuis cette page, sans ouvrir WhatsApp ; votre numéro WhatsApp reste obligatoire.</p>
     </form>
   </div>
@@ -471,25 +471,67 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
     if(miss.length){err.textContent="Merci de compléter : "+miss.join(", ")+".";err.hidden=false;return null}
     err.hidden=true;return v;
   }
-  function save(v,canal){
-    $("commune").value=v.commune||"";$("canal").value=canal;
-    var body=new URLSearchParams(new FormData(document.getElementById("adh"))).toString();
-    try{return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body,keepalive:true})}catch(x){return Promise.reject(x)}
+  /* Une fiche reste dans le téléphone tant que le site ne l'a pas reçue. */
+  var CLE="fbm-adhesions-en-attente",RECU="fbm-adhesions-recues",JOUR=864e5,DELAIS=[5,15,30,60];
+  var memoire={},enCours=false,essai=0,minuteur=null,actuelle=null;
+  var direct=$("direct"),etat=$("etat"),TXT=direct.textContent;
+  function lire(c){try{return JSON.parse(localStorage.getItem(c))||[]}catch(x){return memoire[c]||[]}}
+  function ecrire(c,l){memoire[c]=l;try{if(l.length)localStorage.setItem(c,JSON.stringify(l));else localStorage.removeItem(c)}catch(x){}}
+  function empreinte(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"-"+s.length}
+  function recentes(){return lire(RECU).filter(function(r){return Date.now()-r.t<JOUR})}
+  function dejaRecue(k){return recentes().some(function(r){return r.k===k})}
+  function dire(t,couleur){etat.textContent=t;etat.style.color=couleur;etat.hidden=!t}
+  function afficher(){
+    var n=lire(CLE).length;
+    if(actuelle&&dejaRecue(actuelle)){
+      dire("Demande reçue. Merci ! La coordination de la FBM vous contactera au numéro indiqué."+(n?" Autres demandes en attente de connexion : "+n+".":""),"var(--green)");
+      direct.disabled=true;direct.textContent="Demande reçue";return;
+    }
+    if(!n){dire("","");direct.disabled=false;direct.textContent=TXT;return}
+    if(enCours&&essai===0)dire("Envoi de votre demande…","inherit");
+    else dire("En attente de connexion. Votre demande est gardée dans ce téléphone et partira toute seule quand Internet reviendra. Laissez cette page ouverte, ou revenez-y plus tard.","var(--soil)");
+    direct.disabled=!!actuelle;direct.textContent=actuelle?"En attente…":TXT;
   }
-  send.addEventListener("click",function(e){
-    var v=check();if(!v){e.preventDefault();return}
-    save(v,"WhatsApp").catch(function(){});
-  });
-  var direct=$("direct"),done=$("done");
-  direct.addEventListener("click",function(){
-    var v=check();if(!v)return;
-    direct.disabled=true;direct.textContent="Envoi…";
-    save(v,"Site (ordinateur)").then(function(r){
-      if(r&&r.ok){done.hidden=false;direct.textContent="Demande envoyée"}
-      else throw 0;
-    }).catch(function(){direct.disabled=false;direct.textContent="Envoyer directement (depuis un ordinateur)";err.textContent="L'envoi n'a pas abouti. Vérifiez la connexion Internet et réessayez, ou appelez le +243 829 962 564.";err.hidden=false});
-  });
-  build();
+  function poster(corps){
+    var stop=window.AbortController?new AbortController():null;
+    var o={method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:corps,keepalive:true};
+    if(stop)o.signal=stop.signal;
+    var t=setTimeout(function(){if(stop)stop.abort()},30000);
+    return new Promise(function(oui,non){fetch("/",o).then(oui,non)}).then(function(r){clearTimeout(t);if(!r.ok)throw 0},function(x){clearTimeout(t);throw x});
+  }
+  function vider(){
+    if(enCours)return;
+    var f=lire(CLE)[0];if(!f){afficher();return}
+    clearTimeout(minuteur);enCours=true;afficher();
+    poster(f.b).then(function(){
+      ecrire(RECU,recentes().concat({k:f.k,t:Date.now()}));
+      ecrire(CLE,lire(CLE).filter(function(x){return x.k!==f.k}));
+      enCours=false;essai=0;afficher();vider();
+      if(!actuelle&&!lire(CLE).length)dire("Votre demande gardée dans ce téléphone vient d'être reçue. Merci !","var(--green)");
+    },function(){
+      /* La fiche refusée passe en dernier pour ne pas bloquer les autres. */
+      ecrire(CLE,lire(CLE).filter(function(x){return x.k!==f.k}).concat(f));
+      enCours=false;minuteur=setTimeout(vider,DELAIS[Math.min(essai,DELAIS.length-1)]*1000);essai++;afficher();
+    });
+  }
+  function save(v,canal){
+    $("commune").value=v.commune||"";
+    var form=document.getElementById("adh");
+    $("canal").value="";var k=empreinte(new URLSearchParams(new FormData(form)).toString());
+    $("canal").value=canal;var corps=new URLSearchParams(new FormData(form)).toString();
+    actuelle=k;
+    if(!dejaRecue(k)&&!lire(CLE).some(function(x){return x.k===k}))ecrire(CLE,lire(CLE).concat({k:k,b:corps}));
+    vider();
+  }
+  send.addEventListener("click",function(e){var v=check();if(!v){e.preventDefault();return}save(v,"WhatsApp")});
+  direct.addEventListener("click",function(){var v=check();if(v)save(v,"Site (ordinateur)")});
+  /* Changer la fiche permet d'inscrire une autre personne. */
+  document.getElementById("adh").addEventListener("input",function(){if(actuelle){actuelle=null;afficher()}});
+  function reprendre(){if(lire(CLE).length)vider()}
+  window.addEventListener("online",reprendre);
+  window.addEventListener("pageshow",reprendre);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)reprendre()});
+  build();reprendre();
   document.querySelectorAll(".copy").forEach(function(b){
     b.addEventListener("click",function(){
       var t=b.getAttribute("data-copy"),done=function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier"},1600)};
