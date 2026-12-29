@@ -340,7 +340,7 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
       <p class="lede"><b>Cotisation : 1 $ par mois</b>, payable par tranches. <b>Carte de membre : 5 $.</b></p>
     </div>
     <form class="adh" id="adh" name="adhesion" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="adhesion"><input type="hidden" name="commune" id="f-commune"><input type="hidden" name="canal" id="f-canal">
+      <input type="hidden" name="form-name" value="adhesion"><input type="hidden" name="commune" id="f-commune"><input type="hidden" name="canal" id="f-canal"><input type="hidden" name="reference" id="f-ref">
       <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
       <div class="field"><label for="f-prenom">Prénom <span class="req">*</span></label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
       <div class="field"><label for="f-nom">Nom et post-nom <span class="req">*</span></label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
@@ -352,10 +352,9 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
       <div class="field"><label for="f-prof">Profession / formation</label><input id="f-prof" name="prof"></div>
       <label class="check field full" for="f-ok"><input type="checkbox" id="f-ok" name="accord_whatsapp" value="oui" required><span><b>J'accepte de recevoir les messages de la Fondation Bulere Moïse sur WhatsApp</b> <span class="req">*</span>. Je peux me désinscrire à tout moment en répondant « STOP ».</span></label>
       <p class="err field full" id="f-err" hidden></p>
-      <div class="field full"><a class="btn btn-primary" id="f-send" href="https://wa.me/243829962564" target="_blank" rel="noopener">Envoyer ma demande sur WhatsApp</a></div>
-      <div class="field full"><button class="btn btn-ghost" type="button" id="f-direct">Envoyer directement (depuis un ordinateur)</button></div>
+      <div class="field full"><a class="btn btn-primary" id="f-send" href="https://wa.me/243829962564" target="_blank" rel="noopener">Envoyer ma demande</a></div>
       <p class="field full" id="f-etat" role="status" hidden style="font-weight:700;margin:0"></p>
-      <p class="formnote field full">Le premier bouton ouvre WhatsApp avec votre demande déjà écrite, vers le numéro officiel de la fondation : +243 829 962 564. Il vous reste à appuyer sur « Envoyer ». Le second bouton envoie votre demande directement depuis cette page, sans ouvrir WhatsApp ; votre numéro WhatsApp reste obligatoire.</p>
+      <p class="formnote field full">Le bouton enregistre d'abord votre demande sur ce site. Il ouvre ensuite WhatsApp avec le même message déjà écrit, vers le numéro officiel de la fondation : +243 829 962 564. Dans WhatsApp, appuyez sur « Envoyer ».</p>
     </form>
   </div>
 </section>
@@ -449,6 +448,9 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
   var $=function(i){return document.getElementById("f-"+i)};
   var send=$("send"), err=$("err"), ok=$("ok");
   function norm(t){t=(t||"").replace(/[^\d+]/g,"");if(t.startsWith("+"))t=t.slice(1);if(t.startsWith("00"))t=t.slice(2);if(t.startsWith("0"))t="243"+t.slice(1);return t}
+  function empreinte(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"-"+s.length}
+  /* Même référence sur le site et dans WhatsApp ; une fiche identique garde la sienne. */
+  function reference(){var s=ids.map(function(i){return i==="tel"?norm($(i).value):($(i).value||"").trim().toLowerCase()}).join("|");return "R-"+("000000"+empreinte(s).split("-")[0]).slice(-7).toUpperCase()}
   function build(){
     var v={};ids.forEach(function(i){v[i]=($(i).value||"").trim()});
     var o=$("quartier").selectedOptions[0];v.commune=o&&o.getAttribute("data-c")||"";$("ville-box").hidden=v.quartier!=="Hors Beni";
@@ -457,7 +459,7 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
       v.sexe?"Sexe : "+v.sexe:"","Téléphone : "+v.tel,
       "Quartier : "+v.quartier,"Commune : "+(v.commune||""),v.quartier==="Hors Beni"?"Ville : "+v.ville:"",
       v.avenue?"Avenue : "+v.avenue:"",v.prof?"Profession : "+v.prof:"","",
-      ok.checked?"J'accepte de recevoir les messages de la fondation sur WhatsApp.":"","Source : site web FBM"];
+      ok.checked?"J'accepte de recevoir les messages de la fondation sur WhatsApp.":"","Référence : "+reference(),"Source : site web FBM"];
     send.href="https://wa.me/243829962564?text="+encodeURIComponent(lines.filter(function(l,i){return l!==""||i===2||i===12}).join("\n"));
     return v;
   }
@@ -474,23 +476,24 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
   /* Une fiche reste dans le téléphone tant que le site ne l'a pas reçue. */
   var CLE="fbm-adhesions-en-attente",RECU="fbm-adhesions-recues",JOUR=864e5,DELAIS=[5,15,30,60];
   var memoire={},enCours=false,essai=0,minuteur=null,actuelle=null;
-  var direct=$("direct"),etat=$("etat"),TXT=direct.textContent;
+  var etat=$("etat"),TXT=send.textContent,ouvert=false,secours=null,ATTENTE=12000;
   function lire(c){try{return JSON.parse(localStorage.getItem(c))||[]}catch(x){return memoire[c]||[]}}
   function ecrire(c,l){memoire[c]=l;try{if(l.length)localStorage.setItem(c,JSON.stringify(l));else localStorage.removeItem(c)}catch(x){}}
-  function empreinte(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"-"+s.length}
   function recentes(){return lire(RECU).filter(function(r){return Date.now()-r.t<JOUR})}
   function dejaRecue(k){return recentes().some(function(r){return r.k===k})}
   function dire(t,couleur){etat.textContent=t;etat.style.color=couleur;etat.hidden=!t}
+  /* Étape 1 : le site reçoit la fiche. Étape 2 : WhatsApp s'ouvre avec le même message. */
+  function bouton(){send.textContent=!actuelle?TXT:ouvert?"Étape 2 : envoyer aussi sur WhatsApp":"Enregistrement…"}
   function afficher(){
     var n=lire(CLE).length;
     if(actuelle&&dejaRecue(actuelle)){
-      dire("Demande reçue. Merci ! La coordination de la FBM vous contactera au numéro indiqué."+(n?" Autres demandes en attente de connexion : "+n+".":""),"var(--green)");
-      direct.disabled=true;direct.textContent="Demande reçue";return;
+      ouvert=true;clearTimeout(secours);bouton();
+      dire("Étape 1 terminée : le site a reçu votre demande. Appuyez maintenant sur le bouton pour l'envoyer aussi sur WhatsApp."+(n?" Autres demandes en attente de connexion : "+n+".":""),"var(--green)");return;
     }
-    if(!n){dire("","");direct.disabled=false;direct.textContent=TXT;return}
-    if(enCours&&essai===0)dire("Envoi de votre demande…","inherit");
-    else dire("En attente de connexion. Votre demande est gardée dans ce téléphone et partira toute seule quand Internet reviendra. Laissez cette page ouverte, ou revenez-y plus tard.","var(--soil)");
-    direct.disabled=!!actuelle;direct.textContent=actuelle?"En attente…":TXT;
+    bouton();
+    if(!n){dire("","");return}
+    if(actuelle&&!ouvert)dire("Enregistrement de votre demande sur le site…","inherit");
+    else dire((n>1?n+" demandes sont gardées":"Une demande est gardée")+" dans ce téléphone, faute de connexion. "+(actuelle?"Vous pouvez déjà l'envoyer sur WhatsApp, puis revenez sur cette page":"Laissez cette page ouverte")+" : l'envoi au site se fera tout seul quand Internet reviendra.","var(--soil)");
   }
   function poster(corps){
     var stop=window.AbortController?new AbortController():null;
@@ -517,16 +520,19 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
   function save(v,canal){
     $("commune").value=v.commune||"";
     var form=document.getElementById("adh");
-    $("canal").value="";var k=empreinte(new URLSearchParams(new FormData(form)).toString());
+    $("canal").value="";$("ref").value=reference();var k=empreinte(new URLSearchParams(new FormData(form)).toString());
     $("canal").value=canal;var corps=new URLSearchParams(new FormData(form)).toString();
-    actuelle=k;
-    if(!dejaRecue(k)&&!lire(CLE).some(function(x){return x.k===k}))ecrire(CLE,lire(CLE).concat({k:k,b:corps}));
+    actuelle=k;ouvert=false;clearTimeout(secours);secours=setTimeout(function(){ouvert=true;afficher()},ATTENTE);
+    if(!dejaRecue(k)&&!lire(CLE).some(function(x){return x.k===k}))ecrire(CLE,[{k:k,b:corps}].concat(lire(CLE)));
     vider();
   }
-  send.addEventListener("click",function(e){var v=check();if(!v){e.preventDefault();return}save(v,"WhatsApp")});
-  direct.addEventListener("click",function(){var v=check();if(v)save(v,"Site (ordinateur)")});
+  send.addEventListener("click",function(e){
+    if(actuelle&&ouvert)return;
+    e.preventDefault();if(actuelle)return;
+    var v=check();if(v)save(v,"Site puis WhatsApp");
+  });
   /* Changer la fiche permet d'inscrire une autre personne. */
-  document.getElementById("adh").addEventListener("input",function(){if(actuelle){actuelle=null;afficher()}});
+  document.getElementById("adh").addEventListener("input",function(){if(actuelle){actuelle=null;ouvert=false;clearTimeout(secours);afficher()}});
   function reprendre(){if(lire(CLE).length)vider()}
   window.addEventListener("online",reprendre);
   window.addEventListener("pageshow",reprendre);

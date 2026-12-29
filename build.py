@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, "public")
 SITE = "https://fondationbuleremoise.org"
 SKIP = {"public", "articles", "build.py", "netlify.toml", ".git", ".gitignore", "README.md", "templates", "tools"}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-ADH_WA = "https://wa.me/243829962564?text=Bonjour%20Fondation%20Bulere%20Mo%C3%AFse%2C%20je%20souhaite%20adh%C3%A9rer%20%C3%A0%20la%20FBM.%20Mon%20nom%20%3A%20"
+ADH_WA = "https://wa.me/243829962564?text=Bonjour%20Fondation%20Bulere%20Mo%C3%AFse%2C%20j%27ai%20une%20question%20%3A%20"
 
 
 def date_fr(d):
@@ -110,7 +110,7 @@ def page(title, desc, url, image, body, kind="website"):
 CTA = f"""<section class="cta"><h2>Jiunge nasi · Rejoignez la FBM</h2>
 <p>Carte de membre : <strong>5 $</strong> · Cotisation : <strong>1 $ par mois</strong>.<br>
 Paiement : M-Pesa 0829 962 564 ou Airtel Money 0978 498 995 (au nom de Bulere Subiri Moïse, président), puis envoyez la référence sur WhatsApp.</p>
-<p><a class="btn" href="/#adherer">Adhérer en ligne</a> <a class="btn wa" href="{ADH_WA}" target="_blank" rel="noopener">Adhérer par WhatsApp</a></p></section>"""
+<p><a class="btn" href="/#adherer">Adhérer en ligne</a> <a class="btn wa" href="{ADH_WA}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a></p></section>"""
 
 
 def main():
