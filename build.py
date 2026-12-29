@@ -143,6 +143,13 @@ def main():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(a["title"], a["description"], url, a["image"], body, "article"))
 
+    # Accueil : les 3 derniers articles, juste sous la première image
+    home = os.path.join(OUT, "index.html")
+    h = open(home, encoding="utf-8").read()
+    news = "".join(f"""<a href="/actualites/{a['slug']}/"><img src="{a['image']}" alt="" loading="lazy"><div><h3>{html.escape(a['title'])}</h3><span>{date_fr(a['d'])}</span></div></a>""" for a in arts[:3])
+    bloc = f'<section id="actualites" class="tint"><div class="wrap"><p class="eyebrow">Actualités</p><h2>Les dernières nouvelles de la FBM</h2><div class="news">{news}</div><p class="news-more"><a class="btn btn-primary" href="/actualites/">Voir toutes les actualités</a></p></div></section>' if arts else ""
+    open(home, "w", encoding="utf-8").write(h.replace("<!--ACTUALITES-->", bloc))
+
     cards = "".join(f"""<a class="card" href="/actualites/{a['slug']}/"><img src="{a['image']}" alt="" loading="lazy"><div>
 <h3>{html.escape(a['title'])}</h3><span class="meta">{date_fr(a['d'])}</span><p>{html.escape(a['description'])}</p></div></a>""" for a in arts)
     body = f"<h1>Actualités de la FBM</h1><p class='meta'>Les nouvelles de la Fondation Bulere Moïse et de ses membres à Beni.</p><div class='list'>{cards}</div>{CTA}"
