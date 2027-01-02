@@ -160,7 +160,11 @@ input,select{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--line);bor
 .check input{width:1.15rem;height:1.15rem;margin-top:.2rem}
 .formnote{font-size:.88rem;color:var(--muted)}
 .err{color:var(--soil);font-weight:600;font-size:.92rem}
-@media (max-width:600px){form.adh{grid-template-columns:1fr}}
+.plus summary{cursor:pointer;font-weight:600;color:var(--green);padding:.6rem 0}
+.plus div{display:grid;gap:1rem;padding-top:.4rem}
+.plus .field{display:grid}
+#adh #f-send{width:100%;text-align:center;font-size:1.1rem}
+@media (max-width:600px){form.adh{grid-template-columns:1fr}#adherer{padding-top:1.5rem}#adherer .split{gap:1.25rem}#adherer .stack>*{margin-block:0}}
 
 /* donate */
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
@@ -216,7 +220,7 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
       <div class="cta">
         <a class="btn btn-primary" href="#adherer">Devenir membre</a>
         <a class="btn btn-ghost" href="/actualites/">Lire les actualités</a>
-        <a class="btn btn-ghost" href="#carte">Acheter ma carte (5 $)</a>
+        <a class="btn btn-ghost" href="#carte">Ma carte de membre</a>
         <a class="btn btn-ghost" href="#dons">Soutenir la fondation</a>
       </div>
     </div>
@@ -350,23 +354,25 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
     <div class="stack">
       <p class="eyebrow" style="color:#8FE08F">Adhésion</p>
       <h2>Devenez membre de la FBM</h2>
-      <p class="lede">Remplissez ce formulaire. Votre numéro WhatsApp est obligatoire : c'est par WhatsApp que la fondation contacte ses membres. Vous pouvez envoyer la demande depuis votre téléphone ou depuis un ordinateur.</p>
-      <p class="lede">L'adhésion implique l'acceptation des statuts et du règlement intérieur de la FBM ASBL. La coordination vous recontacte pour valider votre inscription.</p>
-      <p class="lede"><b>Cotisation : 1 $ par mois</b>, payable par tranches. <b>Carte de membre : 5 $.</b></p>
+      <p class="lede">Une association de Beni, apolitique, pour la paix, la formation des jeunes et l'entraide.</p>
+      <p class="lede"><b>L'inscription est gratuite.</b> 4 réponses suffisent.</p>
     </div>
     <form class="adh" id="adh" name="adhesion" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="adhesion"><input type="hidden" name="commune" id="f-commune"><input type="hidden" name="canal" id="f-canal"><input type="hidden" name="reference" id="f-ref">
       <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
       <div class="field"><label for="f-prenom">Prénom <span class="req">*</span></label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
       <div class="field"><label for="f-nom">Nom et post-nom <span class="req">*</span></label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
-      <div class="field"><label for="f-sexe">Sexe</label><select id="f-sexe" name="sexe"><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
       <div class="field"><label for="f-tel">Numéro WhatsApp <span class="req">*</span></label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxx xxx" required></div>
       <div class="field"><label for="f-quartier">Quartier <span class="req">*</span></label><select id="f-quartier" name="quartier" required><option value="">— Choisir —</option><optgroup label="Commune de Beu"><option data-c="Beu">Benengule</option><option data-c="Beu">Biautu</option><option data-c="Beu">Butanuka</option><option data-c="Beu">Lubahemba</option><option data-c="Beu">Lyakobo</option><option data-c="Beu">Malepe</option><option data-c="Beu">Rwangoma</option></optgroup><optgroup label="Commune de Bungulu"><option data-c="Bungulu">Cité Belge</option><option data-c="Bungulu">Kanzulinzuli</option><option data-c="Bungulu">Mabolio</option><option data-c="Bungulu">Mambango</option><option data-c="Bungulu">Mukulya</option><option data-c="Bungulu">Pasisi</option><option data-c="Bungulu">Résidentiel</option></optgroup><optgroup label="Commune de Mulekera"><option data-c="Mulekera">Masiani</option><option data-c="Mulekera">Matembo</option><option data-c="Mulekera">Bundji (Bunzi)</option><option data-c="Mulekera">Butsili</option><option data-c="Mulekera">Kasanga-Tuha</option><option data-c="Mulekera">Kalinda</option><option data-c="Mulekera">Matonge</option><option data-c="Mulekera">Ngongolio</option><option data-c="Mulekera">Tamende</option><option data-c="Mulekera">Sayo</option><option data-c="Mulekera">Mavivi</option></optgroup><optgroup label="Commune de Rwenzori"><option data-c="Rwenzori">Boikene</option><option data-c="Rwenzori">Kasabinyole</option><option data-c="Rwenzori">Mabakanga</option><option data-c="Rwenzori">Ngadi</option><option data-c="Rwenzori">Paida</option><option data-c="Rwenzori">Nzuma (Djuma)</option></optgroup><optgroup label="Hors de Beni"><option data-c="Hors Beni">Hors Beni</option></optgroup></select></div>
       <div class="field" id="f-ville-box" hidden><label for="f-ville">Ville / territoire <span class="req">*</span></label><input id="f-ville" name="ville" placeholder="Ex. Butembo, Oicha, Kinshasa"></div>
-      <div class="field"><label for="f-avenue">Avenue et numéro</label><input id="f-avenue" name="avenue"></div>
-      <div class="field"><label for="f-prof">Profession / formation</label><input id="f-prof" name="prof"></div>
+      <details class="plus field full"><summary>Ajouter d'autres détails (facultatif)</summary><div>
+        <div class="field"><label for="f-sexe">Sexe</label><select id="f-sexe" name="sexe"><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
+        <div class="field"><label for="f-avenue">Avenue et numéro</label><input id="f-avenue" name="avenue"></div>
+        <div class="field"><label for="f-prof">Profession / formation</label><input id="f-prof" name="prof"></div>
+      </div></details>
       <label class="check field full" for="f-ok"><input type="checkbox" id="f-ok" name="accord_whatsapp" value="oui" required><span><b>J'accepte de recevoir les messages de la Fondation Bulere Moïse sur WhatsApp</b> <span class="req">*</span>. Je peux me désinscrire à tout moment en répondant « STOP ».</span></label>
       <p class="err field full" id="f-err" hidden></p>
+      <p class="formnote field full">En envoyant cette fiche, vous acceptez les statuts et le règlement intérieur de la FBM ASBL. La coordination vous recontacte sur WhatsApp pour valider votre inscription.</p>
       <div class="field full"><a class="btn btn-primary" id="f-send" href="https://wa.me/243829962564" target="_blank" rel="noopener">Envoyer ma demande</a></div>
       <p class="field full" id="f-etat" role="status" hidden style="font-weight:700;margin:0"></p>
       <p class="formnote field full">Le bouton enregistre d'abord votre demande sur ce site. Il ouvre ensuite WhatsApp avec le même message déjà écrit, vers le numéro officiel de la fondation : +243 829 962 564. Dans WhatsApp, appuyez sur « Envoyer ».</p>
@@ -485,7 +491,7 @@ footer img{width:38px;background:#fff;border-radius:50%;padding:4px;vertical-ali
     if(!v.prenom)miss.push("prénom");if(!v.nom)miss.push("nom");
     if(norm(v.tel).length<12)miss.push("numéro WhatsApp valide (ex. 0829 962 564)");if(!v.quartier)miss.push("quartier");if(v.quartier==="Hors Beni"&&!v.ville)miss.push("ville");
     if(!ok.checked)miss.push("accord pour recevoir les messages de la fondation sur WhatsApp (case à cocher)");
-    if(miss.length){err.textContent="Merci de compléter : "+miss.join(", ")+".";err.hidden=false;return null}
+    if(miss.length){err.textContent="Merci de compléter : "+miss.join(", ")+".";err.hidden=false;var f=!v.prenom?"prenom":!v.nom?"nom":norm(v.tel).length<12?"tel":!v.quartier?"quartier":v.quartier==="Hors Beni"&&!v.ville?"ville":"ok";$(f).focus({preventScroll:true});$(f).scrollIntoView({block:"center"});return null}
     err.hidden=true;return v;
   }
   /* Une fiche reste dans le téléphone tant que le site ne l'a pas reçue. */
