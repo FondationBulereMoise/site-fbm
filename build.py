@@ -108,8 +108,7 @@ def page(title, desc, url, image, body, kind="website"):
 
 
 CTA = f"""<section class="cta"><h2>Jiunge nasi · Rejoignez la FBM</h2>
-<p>Carte de membre : <strong>5 $</strong> · Cotisation : <strong>1 $ par mois</strong>.<br>
-Paiement : M-Pesa 0829 962 564 ou Airtel Money 0978 498 995 (au nom de Bulere Subiri Moïse, président), puis envoyez la référence sur WhatsApp.</p>
+<p><strong>L'inscription est gratuite.</strong> Remplissez la fiche vous-même, avec votre propre numéro.</p>
 <p><a class="btn" href="/#adherer">Adhérer en ligne</a> <a class="btn wa" href="{ADH_WA}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a></p></section>"""
 
 
